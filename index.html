@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Punch</title>
+</head>
+<body>
+<h2>Employee Punch</h2>
+<input type="text" id="employee" placeholder="Enter your name"><br><br>
+<button onclick="punch('In')">Punch In</button>
+<button onclick="punch('Out')">Punch Out</button>
+
+<script>
+const webAppUrl = "https://script.google.com/macros/s/AKfycbwS5gWqN0wMWI_XontwxjRwIo-pgvUgbr5loqxWSUa2IAArnb79soIvbLf-ssdthqZNtA/exec"; // Replace with your Google Apps Script URL
+
+function punch(action) {
+  var employee = document.getElementById("employee").value;
+  if(employee === "") {
+    alert("Please enter your name");
+    return;
+  }
+
+  fetch(`${webAppUrl}?employee=${encodeURIComponent(employee)}&action=${action}`)
+    .then(response => response.text())
+    .then(data => alert(data))
+    .catch(error => alert("Error: " + error));
+}
+</script>
+</body>
+</html>
